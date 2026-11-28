@@ -294,8 +294,9 @@ function ntr_shortcode_donate_box() {
 	$bank_branch      = ntr_get_option( 'bank_name_branch', '' );
 
 	// UPI details
-	$upi_id           = ntr_get_option( 'upi_id', 'nawabitailsrescue@upi' );
+	$upi_id           = ntr_get_option( 'upi_id', '7905934763' );
 	$upi_qr_image     = ntr_get_option( 'upi_qr_image', '' );
+	$paypal_url       = ntr_get_option( 'paypal_url', 'https://www.paypal.me/nawabitailsrescue' );
 
 	// Cheque & Legal details
 	$cheque_details   = ntr_get_option( 'cheque_details', '' );
@@ -303,7 +304,7 @@ function ntr_shortcode_donate_box() {
 	$sec_80g_details  = ntr_get_option( 'section_80g_details', '' );
 	$fcra_details     = ntr_get_option( 'fcra_details', '' );
 	$reg_number       = ntr_get_option( 'registration_number', '' );
-	$darpan_id        = ntr_get_option( 'darpan_id', '' );
+	$darpan_id        = ntr_get_option( 'darpan_id', 'UP/2026/1159491' );
 	$whatsapp_number  = ntr_clean_whatsapp_number( ntr_get_option( 'whatsapp_number', '917905934763' ) );
 	$email            = ntr_get_option( 'email', 'info@nawabitailsrescue.org' );
 
@@ -428,6 +429,22 @@ function ntr_shortcode_donate_box() {
 			</div>
 		</div>
 
+		<?php if ( ! empty( $paypal_url ) ) : ?>
+			<!-- PAYPAL / INTERNATIONAL DONATIONS BANNER -->
+			<div class="ntr-paypal-callout" style="margin-top: 24px; margin-bottom: 24px; background: #f0f7ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+				<div class="ntr-paypal-info" style="max-width: 620px;">
+					<strong style="display: block; font-size: 1.1rem; color: #003087; margin-bottom: 6px;"><?php esc_html_e( 'International Donors — Give via PayPal', 'astra' ); ?></strong>
+					<p style="margin: 0; color: #334155; font-size: 0.95rem; line-height: 1.5;"><?php esc_html_e( 'Supporters outside India can contribute safely using PayPal or international debit/credit cards. Every donation directly sustains rescues, medicine, and food.', 'astra' ); ?></p>
+				</div>
+				<div class="ntr-paypal-btn-wrap">
+					<a href="<?php echo esc_url( $paypal_url ); ?>" class="ntr-btn ntr-btn-paypal" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background-color: #0070ba; color: #ffffff; padding: 12px 24px; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 1rem; box-shadow: 0 2px 4px rgba(0,112,186,0.25);">
+						<span><?php esc_html_e( 'Donate via PayPal', 'astra' ); ?></span>
+						<span aria-hidden="true">&rarr;</span>
+					</a>
+				</div>
+			</div>
+		<?php endif; ?>
+
 		<!-- TAX EXEMPTION & FCRA INFORMATION BOX -->
 		<div class="ntr-tax-box" role="complementary" aria-label="<?php esc_attr_e( 'Tax Exemption and Compliance Information', 'astra' ); ?>">
 			<div class="ntr-tax-header">
@@ -456,10 +473,26 @@ function ntr_shortcode_donate_box() {
 					</div>
 				<?php endif; ?>
 
-				<?php if ( ! empty( $fcra_details ) ) : ?>
+				<?php if ( ! empty( $fcra_details ) || ! empty( $paypal_url ) ) : ?>
 					<div class="ntr-fcra-note">
-						<strong><?php esc_html_e( 'International Contributions (FCRA):', 'astra' ); ?></strong>
-						<div><?php echo wp_kses_post( wpautop( $fcra_details ) ); ?></div>
+						<strong><?php esc_html_e( 'International Contributions (FCRA & PayPal):', 'astra' ); ?></strong>
+						<div>
+							<?php
+							if ( ! empty( $fcra_details ) ) {
+								echo wp_kses_post( wpautop( $fcra_details ) );
+							} else {
+								esc_html_e( 'Nawabi Tails Rescue Foundation is FCRA compliant and welcomes donations from supporters around the world.', 'astra' );
+							}
+							?>
+						</div>
+						<?php if ( ! empty( $paypal_url ) ) : ?>
+							<p style="margin-top: 10px; margin-bottom: 0;">
+								<a href="<?php echo esc_url( $paypal_url ); ?>" class="ntr-btn ntr-btn-paypal-inline" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; color: #0070ba; font-weight: 600; text-decoration: underline;">
+									<span><?php esc_html_e( 'Donate via PayPal', 'astra' ); ?> (<?php echo esc_html( preg_replace( '#^https?://(www\.)?#', '', $paypal_url ) ); ?>)</span>
+									<span aria-hidden="true">&rarr;</span>
+								</a>
+							</p>
+						<?php endif; ?>
 					</div>
 				<?php endif; ?>
 

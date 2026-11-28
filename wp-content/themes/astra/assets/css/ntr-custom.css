@@ -1257,3 +1257,17 @@
 	line-height: 1.6;
 	margin: 0;
 }
+
+/* PayPal Donate Button & Callout */
+.ntr-btn-paypal:hover {
+	background-color: #005ea6 !important;
+	color: #ffffff !important;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(0, 112, 186, 0.35) !important;
+}
+
+.ntr-btn-paypal-inline:hover {
+	color: #004d88 !important;
+	text-decoration: none !important;
+}
+

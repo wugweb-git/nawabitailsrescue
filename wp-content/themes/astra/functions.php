@@ -248,12 +248,21 @@ add_action( 'wp_enqueue_scripts', 'ntr_enqueue_frontend_assets', 20 );
  * Nawabi Tails Rescue - Rank Math Local SEO Schema (Organization & AnimalShelter).
  */
 add_filter( 'rank_math/json_ld', function( $data, $jsonld ) {
+	$same_as = array(
+		'https://www.instagram.com/nawabitailsrescue/',
+		'https://www.facebook.com/nawabitailsrescue/',
+		'https://animalwrites.in/directory/org/nawabi-tails-rescue/',
+	);
+	$has_map = ntr_get_option( 'gbp_url', 'https://share.google/J8FKkqkOP1nYeEJKW' );
+
 	if ( isset( $data['publisher'] ) ) {
 		$data['publisher']['@type']       = array( 'Organization', 'AnimalShelter' );
 		$data['publisher']['name']        = 'Nawabi Tails Rescue Foundation';
 		$data['publisher']['telephone']   = '+91 7905934763';
 		$data['publisher']['email']       = 'info@nawabitailsrescue.org';
 		$data['publisher']['url']         = home_url( '/' );
+		$data['publisher']['sameAs']      = $same_as;
+		$data['publisher']['hasMap']      = $has_map;
 		$data['publisher']['address']     = array(
 			'@type'           => 'PostalAddress',
 			'streetAddress'   => 'Sandhu Farms Road, Makhdoompur Kaithi',
@@ -268,6 +277,27 @@ add_filter( 'rank_math/json_ld', function( $data, $jsonld ) {
 			'longitude' => '80.9462',
 		);
 	}
+
+	if ( isset( $data['Organization'] ) ) {
+		$data['Organization']['@type']     = array( 'Organization', 'AnimalShelter' );
+		$data['Organization']['sameAs']    = $same_as;
+		$data['Organization']['hasMap']    = $has_map;
+	}
+
+	if ( isset( $data['Place'] ) ) {
+		$data['Place']['hasMap']           = $has_map;
+	}
+
+	foreach ( $data as $key => $piece ) {
+		if ( is_array( $piece ) && isset( $piece['@type'] ) ) {
+			$types = (array) $piece['@type'];
+			if ( in_array( 'Organization', $types, true ) || in_array( 'AnimalShelter', $types, true ) ) {
+				$data[ $key ]['sameAs'] = $same_as;
+				$data[ $key ]['hasMap'] = $has_map;
+			}
+		}
+	}
+
 	return $data;
 }, 99, 2 );
 

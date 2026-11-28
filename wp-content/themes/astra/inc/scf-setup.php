@@ -381,6 +381,14 @@ function ntr_register_scf_field_groups() {
 				'instructions' => __( 'Link to shelter Google Maps directions', 'astra' ),
 			),
 			array(
+				'key'           => 'field_gbp_url',
+				'label'         => __( 'Google Business Profile / Maps Link', 'astra' ),
+				'name'          => 'gbp_url',
+				'type'          => 'url',
+				'default_value' => 'https://share.google/J8FKkqkOP1nYeEJKW',
+				'instructions'  => __( 'Short share link to Google Business Profile / Maps', 'astra' ),
+			),
+			array(
 				'key'           => 'field_shelter_address',
 				'label'         => __( 'Shelter Address', 'astra' ),
 				'name'          => 'shelter_address',
@@ -394,6 +402,14 @@ function ntr_register_scf_field_groups() {
 				'name'         => 'opd_timings',
 				'type'         => 'text',
 				'instructions' => __( 'Shelter OPD and visiting hours (e.g., Mon - Sat: 10:00 AM - 4:00 PM)', 'astra' ),
+			),
+			array(
+				'key'           => 'field_shelter_hours',
+				'label'         => __( 'Shelter Hours', 'astra' ),
+				'name'          => 'shelter_hours',
+				'type'          => 'text',
+				'default_value' => 'Open daily until 12:00 AM',
+				'instructions'  => __( 'Shelter open hours (e.g., Open daily until 12:00 AM)', 'astra' ),
 			),
 
 			// TAB 3: Legal & Footer
@@ -415,6 +431,7 @@ function ntr_register_scf_field_groups() {
 				'label'        => __( 'NITI Aayog Darpan ID', 'astra' ),
 				'name'         => 'darpan_id',
 				'type'         => 'text',
+				'default_value' => 'UP/2026/1159491',
 				'instructions' => __( 'NGO Darpan Portal Unique ID (e.g., UP/202X/XXXXXXX)', 'astra' ),
 			),
 			array(
@@ -472,7 +489,8 @@ function ntr_register_scf_field_groups() {
 				'label'        => __( 'UPI ID / VPA', 'astra' ),
 				'name'         => 'upi_id',
 				'type'         => 'text',
-				'instructions' => __( 'e.g., nawabitails@upi or mobile@okhdfcbank', 'astra' ),
+				'default_value' => '7905934763',
+				'instructions' => __( 'e.g., 7905934763 or mobile@okhdfcbank', 'astra' ),
 			),
 			array(
 				'key'           => 'field_upi_qr_image',
@@ -483,6 +501,14 @@ function ntr_register_scf_field_groups() {
 				'preview_size'  => 'medium',
 				'library'       => 'all',
 				'instructions'  => __( 'High-resolution QR code image for Google Pay, PhonePe, Paytm scans', 'astra' ),
+			),
+			array(
+				'key'           => 'field_paypal_url',
+				'label'         => __( 'PayPal Donation URL', 'astra' ),
+				'name'          => 'paypal_url',
+				'type'          => 'url',
+				'default_value' => 'https://www.paypal.me/nawabitailsrescue',
+				'instructions'  => __( 'Link to PayPal.me or PayPal donation page', 'astra' ),
 			),
 			array(
 				'key'          => 'field_cheque_details',
