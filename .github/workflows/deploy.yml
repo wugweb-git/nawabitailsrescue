@@ -1,0 +1,33 @@
+name: Deploy to Hostinger (ntrdeploy)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy Files to Hostinger (ntrdeploy)
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🚀 Sync Files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER || '46.28.45.135' }}
+          username: ${{ secrets.FTP_USERNAME || 'u544169507.nawabitailsrescue.org' }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          # Deploying to isolated directory to protect WordPress core installation
+          server-dir: public_html/ntrdeploy/
+          local-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            scripts/**
+            README.md
+            .gitignore
+            .github/**

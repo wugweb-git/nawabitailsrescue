@@ -1,0 +1,54 @@
+# WordPress Gitignore - nawabitailsrescue.org
+
+# WordPress Core (if tracking wp-content)
+# Uncomment these if you only want to track wp-content
+# /*
+# !/wp-content/
+# !/wp-content/**
+
+# Sensitive Configuration
+wp-config.php
+wp-config-local.php
+.env
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+
+# Uploads and Media
+wp-content/uploads/
+wp-content/blogs.dir/
+wp-content/upgrade/
+wp-content/backup-db/
+wp-content/backups/
+
+# Caching & Optimization Plugins (LiteSpeed, etc.)
+wp-content/cache/
+wp-content/litespeed/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+
+# Security & Log files
+*.log
+debug.log
+wp-content/debug.log
+sitemap.xml
+sitemap.xml.gz
+
+# Operating System & IDE Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Node / Build tools (if using theme build scripts)
+node_modules/
+npm-debug.log
+yarn-error.log
+.sass-cache/
+
+# Hostinger specific / Server files
+.htaccess.backup
+error_log
