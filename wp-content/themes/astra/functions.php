@@ -244,4 +244,32 @@ function ntr_enqueue_frontend_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'ntr_enqueue_frontend_assets', 20 );
 
+/**
+ * Nawabi Tails Rescue - Rank Math Local SEO Schema (Organization & AnimalShelter).
+ */
+add_filter( 'rank_math/json_ld', function( $data, $jsonld ) {
+	if ( isset( $data['publisher'] ) ) {
+		$data['publisher']['@type']       = array( 'Organization', 'AnimalShelter' );
+		$data['publisher']['name']        = 'Nawabi Tails Rescue Foundation';
+		$data['publisher']['telephone']   = '+91 7905934763';
+		$data['publisher']['email']       = 'info@nawabitailsrescue.org';
+		$data['publisher']['url']         = home_url( '/' );
+		$data['publisher']['address']     = array(
+			'@type'           => 'PostalAddress',
+			'streetAddress'   => 'Sandhu Farms Road, Makhdoompur Kaithi',
+			'addressLocality' => 'Lucknow',
+			'addressRegion'   => 'Uttar Pradesh',
+			'postalCode'      => '226301',
+			'addressCountry'  => 'IN',
+		);
+		$data['publisher']['geo']         = array(
+			'@type'     => 'GeoCoordinates',
+			'latitude'  => '26.8467',
+			'longitude' => '80.9462',
+		);
+	}
+	return $data;
+}, 99, 2 );
+
+
 
