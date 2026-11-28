@@ -288,14 +288,42 @@ add_filter( 'rank_math/json_ld', function( $data, $jsonld ) {
 		$data['Place']['hasMap']           = $has_map;
 	}
 
+	$has_org = false;
 	foreach ( $data as $key => $piece ) {
 		if ( is_array( $piece ) && isset( $piece['@type'] ) ) {
 			$types = (array) $piece['@type'];
 			if ( in_array( 'Organization', $types, true ) || in_array( 'AnimalShelter', $types, true ) ) {
 				$data[ $key ]['sameAs'] = $same_as;
 				$data[ $key ]['hasMap'] = $has_map;
+				$has_org = true;
 			}
 		}
+	}
+
+	if ( ! $has_org && ! isset( $data['Organization'] ) ) {
+		$data['Organization'] = array(
+			'@type'     => array( 'Organization', 'AnimalShelter' ),
+			'@id'       => home_url( '/#organization' ),
+			'name'      => 'Nawabi Tails Rescue Foundation',
+			'url'       => home_url( '/' ),
+			'email'     => 'info@nawabitailsrescue.org',
+			'telephone' => '+91 7905934763',
+			'sameAs'    => $same_as,
+			'hasMap'    => $has_map,
+			'address'   => array(
+				'@type'           => 'PostalAddress',
+				'streetAddress'   => 'Sandhu Farms Road, Makhdoompur Kaithi',
+				'addressLocality' => 'Lucknow',
+				'addressRegion'   => 'Uttar Pradesh',
+				'postalCode'      => '226301',
+				'addressCountry'  => 'IN',
+			),
+			'geo'       => array(
+				'@type'     => 'GeoCoordinates',
+				'latitude'  => '26.8467',
+				'longitude' => '80.9462',
+			),
+		);
 	}
 
 	return $data;
