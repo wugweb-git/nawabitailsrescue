@@ -1,4 +1,4 @@
-name: Deploy to Hostinger (ntrdeploy)
+name: Deploy to Hostinger (ntr_deploy)
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   deploy:
-    name: Deploy Files to Hostinger (ntrdeploy)
+    name: Deploy Files to Hostinger (ntr_deploy)
     runs-on: ubuntu-latest
     steps:
       - name: 🚚 Checkout repository
@@ -22,7 +22,7 @@ jobs:
           port: 21
           protocol: ftps
           # Deploying to isolated directory to protect WordPress core installation
-          server-dir: public_html/ntrdeploy/
+          server-dir: public_html/ntr_deploy/
           local-dir: ./
           exclude: |
             **/.git*

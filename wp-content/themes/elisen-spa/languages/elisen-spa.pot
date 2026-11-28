@@ -1,0 +1,176 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-10 13:09+0545\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: functions.php:133
+msgid "Welcome to the"
+msgstr ""
+
+#: functions.php:143
+msgid "is now installed and ready to use."
+msgstr ""
+
+#: functions.php:154
+msgid "Live Preview"
+msgstr ""
+
+#: functions.php:160
+msgid "Theme Details"
+msgstr ""
+
+#: inc/filters.php:18
+msgctxt "Used if posts or pages has no title"
+msgid "(No title)"
+msgstr ""
+
+#: inc/register-block-patterns.php:25
+msgid "Theme patterns"
+msgstr ""
+
+#: inc/register-block-styles.php:22
+msgid "Flat button"
+msgstr ""
+
+#: inc/register-block-styles.php:30
+msgid "Underlined list items"
+msgstr ""
+
+#: inc/register-block-styles.php:38 inc/register-block-styles.php:46
+#: inc/register-block-styles.php:54
+msgid "Box shadow"
+msgstr ""
+
+#: inc/register-block-styles.php:62
+msgid "Plus & minus"
+msgstr ""
+
+#: patterns/about.php:12
+msgid "Welcome to our"
+msgstr ""
+
+#: patterns/about.php:16 patterns/header.php:18
+msgid "Massage Therapy Center"
+msgstr ""
+
+#: patterns/about.php:20
+msgid "You deserve better than a rushed massage by a rookie therapist."
+msgstr ""
+
+#: patterns/about.php:32
+msgid "Weekly Deals"
+msgstr ""
+
+#: patterns/about.php:36
+msgid "Only for newcomers"
+msgstr ""
+
+#: patterns/about.php:48
+msgid "Special Gifts"
+msgstr ""
+
+#: patterns/about.php:52
+msgid "Gift cards available"
+msgstr ""
+
+#: patterns/about.php:64
+msgid "Book Now"
+msgstr ""
+
+#: patterns/about.php:68
+msgid "Online appointment"
+msgstr ""
+
+#: patterns/comments.php:17 patterns/hidden-page.php:40
+#: patterns/hidden-single.php:54
+msgid "Comments"
+msgstr ""
+
+#: patterns/footer.php:16
+msgid ""
+"Venenatis arcu autem, mollis! Urna doloribus cum nihil donec aliquip id "
+"hendrerit parturient corrupti velit lect."
+msgstr ""
+
+#: patterns/footer.php:34 patterns/primary-sidebar.php:23
+msgid "Categories"
+msgstr ""
+
+#: patterns/footer.php:42
+msgid "Recent Posts"
+msgstr ""
+
+#: patterns/footer.php:50
+msgid "Company Info"
+msgstr ""
+
+#: patterns/footer.php:54
+msgid "Jl. Niti Mandala Renon No.88, Denpasar, Bali - 80239"
+msgstr ""
+
+#: patterns/footer.php:58
+msgid "Phone : (316) 212-3456"
+msgstr ""
+
+#: patterns/footer.php:62
+msgid "Email : xyz@example.com"
+msgstr ""
+
+#: patterns/footer.php:74
+msgid "Copyright 2026. All right reserved."
+msgstr ""
+
+#: patterns/hero-banner.php:12
+msgid "Visit one of our multiple"
+msgstr ""
+
+#: patterns/hero-banner.php:16
+msgid "Sessions of relaxation"
+msgstr ""
+
+#: patterns/hero-banner.php:20
+msgid "You owe yourself this moment. Make an appointment in just a click!"
+msgstr ""
+
+#: patterns/hero-banner.php:25
+msgid "Make an appointment"
+msgstr ""
+
+#: patterns/hidden-404.php:18
+msgid "Page not found"
+msgstr ""
+
+#: patterns/hidden-404.php:26
+msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr ""
+
+#: patterns/hidden-archive.php:52 patterns/hidden-search.php:49
+#: patterns/query.php:44
+msgid "No results"
+msgstr ""
+
+#: patterns/latest-posts.php:16
+msgid "Latest Articles"
+msgstr ""
+
+#: patterns/primary-sidebar.php:11
+msgid "Search"
+msgstr ""
+
+#: patterns/primary-sidebar.php:17
+msgid "Latest posts"
+msgstr ""
