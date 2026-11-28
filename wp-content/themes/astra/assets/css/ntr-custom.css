@@ -1,0 +1,669 @@
+/**
+ * Nawabi Tails Rescue - Custom Frontend Styles
+ * Lightweight, mobile-first styles integrated with Astra design tokens.
+ */
+
+/* ==========================================================================
+   1. GLOBAL BUTTONS & UTILITIES
+   ========================================================================== */
+.ntr-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 20px;
+	border-radius: 6px;
+	font-weight: 600;
+	font-size: 0.95rem;
+	line-height: 1.4;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: all 0.25s ease-in-out;
+	border: 1px solid transparent;
+}
+
+.ntr-btn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.ntr-btn-whatsapp {
+	background-color: #25D366;
+	color: #ffffff !important;
+}
+
+.ntr-btn-whatsapp:hover,
+.ntr-btn-whatsapp:focus {
+	background-color: #1EBE5D;
+	color: #ffffff !important;
+}
+
+.ntr-btn-emergency {
+	background-color: #dc2626 !important;
+	color: #ffffff !important;
+	border-color: #b91c1c !important;
+}
+
+.ntr-btn-emergency:hover,
+.ntr-btn-emergency:focus {
+	background-color: #b91c1c !important;
+	box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35) !important;
+}
+
+.ntr-btn-instagram {
+	background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+	color: #ffffff !important;
+}
+
+.ntr-btn-instagram:hover {
+	opacity: 0.95;
+	color: #ffffff !important;
+}
+
+.ntr-copy-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px 14px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--ast-global-color-0, #0056b3);
+	background: #f0f7ff;
+	border: 1px solid #cce3ff;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.ntr-copy-btn:hover {
+	background: var(--ast-global-color-0, #0056b3);
+	color: #ffffff;
+	border-color: var(--ast-global-color-0, #0056b3);
+}
+
+.ntr-copy-btn.copied {
+	background: #16a34a !important;
+	color: #ffffff !important;
+	border-color: #16a34a !important;
+}
+
+.ntr-copy-btn-sm {
+	padding: 3px 10px;
+	font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   2. IMPACT METRIC STRIP ([ntr_impact_strip])
+   ========================================================================== */
+.ntr-impact-strip {
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+	margin: 24px 0 36px 0;
+	padding: 24px 16px;
+}
+
+.ntr-impact-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 20px;
+	text-align: center;
+}
+
+@media (min-width: 600px) {
+	.ntr-impact-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 900px) {
+	.ntr-impact-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+	.ntr-impact-col:not(:last-child) {
+		border-right: 1px solid #f0f0f0;
+	}
+}
+
+.ntr-impact-col {
+	padding: 10px 16px;
+}
+
+.ntr-impact-number {
+	font-size: 2.25rem;
+	font-weight: 800;
+	line-height: 1.15;
+	color: var(--ast-global-color-0, #2563eb);
+	margin-bottom: 8px;
+	letter-spacing: -0.02em;
+}
+
+.ntr-impact-label {
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: #4b5563;
+	line-height: 1.35;
+}
+
+/* ==========================================================================
+   3. SHELTER STORY GRID ([ntr_shelter_grid])
+   ========================================================================== */
+.ntr-shelter-container {
+	margin: 30px 0;
+}
+
+.ntr-shelter-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 24px;
+}
+
+@media (min-width: 640px) {
+	.ntr-shelter-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 992px) {
+	.ntr-shelter-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.ntr-story-card {
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+	display: flex;
+	flex-direction: column;
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ntr-story-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.ntr-card-media {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	background: #f3f4f6;
+	overflow: hidden;
+}
+
+.ntr-card-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.35s ease;
+}
+
+.ntr-story-card:hover .ntr-card-img {
+	transform: scale(1.03);
+}
+
+.ntr-card-img-placeholder {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	color: #9ca3af;
+	gap: 8px;
+	font-size: 0.85rem;
+}
+
+.ntr-badge {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	padding: 4px 10px;
+	border-radius: 20px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+	z-index: 2;
+}
+
+/* Status badge variants */
+.status-in-treatment {
+	background-color: #fef3c7;
+	color: #92400e;
+	border: 1px solid #fde68a;
+}
+.status-recovering {
+	background-color: #dbeafe;
+	color: #1e40af;
+	border: 1px solid #bfdbfe;
+}
+.status-waiting-for-a-family {
+	background-color: #f3e8ff;
+	color: #6b21a8;
+	border: 1px solid #e9d5ff;
+}
+.status-adopted {
+	background-color: #dcfce7;
+	color: #166534;
+	border: 1px solid #bbf7d0;
+}
+.status-lifelong-resident {
+	background-color: #ccfbf1;
+	color: #115e59;
+	border: 1px solid #99f6e4;
+}
+.status-memorial {
+	background-color: #f3f4f6;
+	color: #374151;
+	border: 1px solid #e5e7eb;
+}
+
+.ntr-card-body {
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+}
+
+.ntr-card-title {
+	font-size: 1.35rem;
+	font-weight: 700;
+	margin: 0 0 10px 0;
+	color: #111827;
+	line-height: 1.3;
+}
+
+.ntr-card-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 12px;
+	font-size: 0.88rem;
+	color: #4b5563;
+}
+
+.ntr-meta-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	line-height: 1.4;
+}
+
+.ntr-card-excerpt {
+	font-size: 0.92rem;
+	color: #6b7280;
+	line-height: 1.5;
+	margin: 0 0 16px 0;
+	flex-grow: 1;
+}
+
+.ntr-card-cta {
+	margin-top: auto;
+	padding-top: 12px;
+	border-top: 1px solid #f3f4f6;
+}
+
+.ntr-card-cta .ntr-btn-whatsapp {
+	width: 100%;
+}
+
+/* Empty fallback card */
+.ntr-empty-card {
+	background: #f9fafb;
+	border: 2px dashed #d1d5db;
+	border-radius: 12px;
+	padding: 40px 24px;
+	text-align: center;
+	color: #6b7280;
+	margin: 20px 0;
+}
+
+.ntr-empty-icon {
+	font-size: 2.5rem;
+	margin-bottom: 10px;
+}
+
+.ntr-empty-title {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #374151;
+	margin: 0 0 8px 0;
+}
+
+.ntr-empty-text {
+	max-width: 480px;
+	margin: 0 auto;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+
+/* ==========================================================================
+   4. DONATION BOX & METHODS ([ntr_donate_box])
+   ========================================================================== */
+.ntr-donate-wrapper {
+	margin: 36px 0;
+}
+
+.ntr-donate-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 24px;
+	margin-bottom: 30px;
+}
+
+@media (min-width: 900px) {
+	.ntr-donate-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.ntr-donate-card {
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+	display: flex;
+	flex-direction: column;
+}
+
+.ntr-donate-card-header {
+	padding: 20px;
+	background: #f9fafb;
+	border-bottom: 1px solid #e5e7eb;
+	text-align: center;
+}
+
+.ntr-card-icon {
+	font-size: 2rem;
+	margin-bottom: 6px;
+}
+
+.ntr-donate-card-header h3 {
+	font-size: 1.25rem;
+	font-weight: 700;
+	margin: 0 0 4px 0;
+	color: #111827;
+}
+
+.ntr-card-sub {
+	font-size: 0.85rem;
+	color: #6b7280;
+	margin: 0;
+	line-height: 1.35;
+}
+
+.ntr-donate-card-body {
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	gap: 16px;
+}
+
+/* QR Code Display */
+.ntr-qr-box {
+	text-align: center;
+}
+
+.ntr-qr-image {
+	max-width: 200px;
+	width: 100%;
+	height: auto;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 6px;
+	background: #ffffff;
+	margin: 0 auto;
+	display: block;
+}
+
+.ntr-qr-placeholder {
+	padding: 30px 16px;
+	background: #f3f4f6;
+	border-radius: 8px;
+	text-align: center;
+	color: #6b7280;
+	font-size: 0.9rem;
+}
+
+.ntr-qr-icon-large {
+	font-size: 2.5rem;
+	margin-bottom: 8px;
+}
+
+.ntr-copy-row {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	background: #f9fafb;
+	padding: 12px;
+	border-radius: 6px;
+	border: 1px solid #e5e7eb;
+}
+
+.ntr-copy-code {
+	font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: #1e293b;
+	background: #ffffff;
+	padding: 6px 8px;
+	border-radius: 4px;
+	border: 1px solid #cbd5e1;
+	word-break: break-all;
+}
+
+/* Bank Details List */
+.ntr-bank-details-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.ntr-bank-details-list li {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 0.9rem;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #f3f4f6;
+}
+
+.ntr-bank-details-list li:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.ntr-bank-details-list .ntr-label {
+	font-size: 0.78rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: #6b7280;
+	letter-spacing: 0.03em;
+}
+
+.ntr-copy-inline {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.ntr-copy-inline code {
+	font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+/* Cheque box */
+.ntr-cheque-text {
+	font-size: 0.92rem;
+	color: #374151;
+	line-height: 1.5;
+}
+
+.ntr-highlight-box {
+	background: #eff6ff;
+	border: 1px solid #bfdbfe;
+	color: #1e40af;
+	padding: 10px 14px;
+	border-radius: 6px;
+	margin: 8px 0;
+	font-size: 0.95rem;
+}
+
+.ntr-cheque-address {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #e5e7eb;
+	font-size: 0.88rem;
+}
+
+.ntr-cheque-address address {
+	font-style: normal;
+	color: #4b5563;
+	line-height: 1.45;
+	margin-top: 4px;
+}
+
+/* Section 80G & FCRA Info Box */
+.ntr-tax-box {
+	background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+	border: 1px solid #bbf7d0;
+	border-radius: 12px;
+	padding: 24px;
+	box-shadow: 0 4px 14px rgba(22, 163, 74, 0.06);
+}
+
+.ntr-tax-header {
+	margin-bottom: 12px;
+}
+
+.ntr-tax-badge {
+	display: inline-block;
+	background: #16a34a;
+	color: #ffffff;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	padding: 4px 10px;
+	border-radius: 20px;
+	margin-bottom: 8px;
+	letter-spacing: 0.03em;
+}
+
+.ntr-tax-header h4 {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #14532d;
+	margin: 0;
+}
+
+.ntr-tax-content p {
+	font-size: 0.95rem;
+	color: #374151;
+	line-height: 1.55;
+	margin-bottom: 12px;
+}
+
+.ntr-legal-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin: 12px 0;
+	padding: 10px 14px;
+	background: #ffffff;
+	border: 1px solid #dcfce7;
+	border-radius: 6px;
+	font-size: 0.88rem;
+	color: #166534;
+}
+
+.ntr-fcra-note {
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	padding: 10px 14px;
+	border-radius: 6px;
+	font-size: 0.88rem;
+	color: #475569;
+	margin: 12px 0;
+}
+
+.ntr-receipt-instructions {
+	display: flex;
+	gap: 12px;
+	margin-top: 16px;
+	padding: 14px 16px;
+	background: #ffffff;
+	border-left: 4px solid #16a34a;
+	border-radius: 4px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.ntr-receipt-icon {
+	font-size: 1.5rem;
+	line-height: 1;
+}
+
+.ntr-receipt-text {
+	font-size: 0.92rem;
+	color: #374151;
+	line-height: 1.5;
+}
+
+.ntr-receipt-text p {
+	margin: 4px 0 0 0;
+	font-size: 0.88rem;
+	color: #4b5563;
+}
+
+/* ==========================================================================
+   5. EMERGENCY BANNER & CALLOUT BOXES
+   ========================================================================== */
+.ntr-emergency-banner {
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	border-left: 5px solid #dc2626;
+	border-radius: 8px;
+	padding: 16px 20px;
+	margin: 20px 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+@media (min-width: 640px) {
+	.ntr-emergency-banner {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+}
+
+.ntr-callout-box {
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-left: 4px solid var(--ast-global-color-0, #0056b3);
+	border-radius: 6px;
+	padding: 16px 20px;
+	margin: 20px 0;
+}
+
+.ntr-admin-hint {
+	display: block;
+	color: #9ca3af;
+	font-size: 0.78rem;
+	margin-top: 4px;
+}

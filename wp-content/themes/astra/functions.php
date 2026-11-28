@@ -218,3 +218,30 @@ require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-functions.php';
  */
 require_once ASTRA_THEME_DIR . 'inc/scf-setup.php';
 
+/**
+ * Nawabi Tails Rescue - Frontend Shortcodes.
+ */
+require_once ASTRA_THEME_DIR . 'inc/ntr-shortcodes.php';
+
+/**
+ * Enqueue Nawabi Tails Rescue Custom Frontend Assets.
+ */
+function ntr_enqueue_frontend_assets() {
+	wp_enqueue_style(
+		'ntr-custom-styles',
+		ASTRA_THEME_URI . 'assets/css/ntr-custom.css',
+		array( 'astra-theme-css' ),
+		'1.0.0'
+	);
+
+	wp_enqueue_script(
+		'ntr-custom-scripts',
+		ASTRA_THEME_URI . 'assets/js/ntr-custom.js',
+		array(),
+		'1.0.0',
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'ntr_enqueue_frontend_assets', 20 );
+
+
