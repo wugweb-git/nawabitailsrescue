@@ -212,3 +212,9 @@ require_once ASTRA_THEME_DIR . 'inc/abilities/bootstrap.php';
 require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-filters.php';
 require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-hooks.php';
 require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-functions.php';
+
+/**
+ * Nawabi Tails Rescue - Secure Custom Fields (SCF) architecture & CPT setup.
+ */
+require_once ASTRA_THEME_DIR . 'inc/scf-setup.php';
+
