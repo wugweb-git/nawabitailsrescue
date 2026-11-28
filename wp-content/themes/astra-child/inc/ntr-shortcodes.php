@@ -574,3 +574,81 @@ function ntr_shortcode_instagram_link( $atts ) {
 	return ob_get_clean();
 }
 add_shortcode( 'ntr_instagram_link', 'ntr_shortcode_instagram_link' );
+
+/**
+ * 7. Shortcode: [ntr_footer_legal]
+ *
+ * Dynamically outputs the legal, tax exemption, and NGO registration disclosure for the footer.
+ */
+function ntr_shortcode_footer_legal() {
+	$reg_number  = ntr_get_option( 'registration_number', '' );
+	$darpan_id   = ntr_get_option( 'darpan_id', 'UP/2026/1159491' );
+	$sec_80g     = ntr_get_option( 'section_80g_details', 'Donations are exempt from Income Tax under Section 80-G of Indian IT Act 1961 No. AADTA0943KE2014 up to A.Y. 2026-27 Cert No F/41718/Lucknow.' );
+	$fcra        = ntr_get_option( 'fcra_details', 'NTR is FCRA registered and can accept international donations.' );
+
+	ob_start();
+	?>
+	<div class="elementor-widget-container ntr-footer-legal-container">
+		<p style="text-align: left; margin-bottom: 6px;">
+			<span style="font-size: 10pt; color: inherit;"><?php esc_html_e( 'Nawabi Tails Rescue Foundation (NTR) is a not-for-profit, legally registered charitable organisation.', 'astra-child' ); ?></span>
+		</p>
+		<?php if ( ! empty( $reg_number ) ) : ?>
+			<p style="text-align: left; margin-bottom: 6px;">
+				<span style="font-size: 10pt; color: inherit;"><strong><?php esc_html_e( 'Registration No:', 'astra-child' ); ?></strong> <?php echo esc_html( $reg_number ); ?></span>
+			</p>
+		<?php endif; ?>
+		<?php if ( ! empty( $sec_80g ) ) : ?>
+			<p style="text-align: left; margin-bottom: 6px;">
+				<span style="font-size: 10pt; color: inherit;"><?php echo esc_html( $sec_80g ); ?></span>
+			</p>
+		<?php endif; ?>
+		<?php if ( ! empty( $darpan_id ) ) : ?>
+			<p style="text-align: left; margin-bottom: 6px;">
+				<span style="font-size: 10pt; color: inherit;"><strong><?php esc_html_e( 'NGO Darpan ID:', 'astra-child' ); ?></strong> <?php echo esc_html( $darpan_id ); ?></span>
+			</p>
+		<?php endif; ?>
+		<?php if ( ! empty( $fcra ) ) : ?>
+			<p style="text-align: left; margin-bottom: 0;">
+				<span style="font-size: 10pt; color: inherit;"><?php echo esc_html( $fcra ); ?></span>
+			</p>
+		<?php endif; ?>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'ntr_footer_legal', 'ntr_shortcode_footer_legal' );
+
+/**
+ * 8. Shortcode: [ntr_footer_socials]
+ *
+ * Dynamically outputs clean social profile & map links for the footer.
+ */
+function ntr_shortcode_footer_socials() {
+	$instagram = ntr_get_option( 'instagram_url', 'https://www.instagram.com/nawabitailsrescue/' );
+	$facebook  = ntr_get_option( 'facebook_url', 'https://www.facebook.com/nawabitailsrescue/' );
+	$gbp_url   = ntr_get_option( 'gbp_url', 'https://share.google/J8FKkqkOP1nYeEJKW' );
+
+	ob_start();
+	?>
+	<div class="ntr-footer-socials-wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 14px;">
+		<?php if ( ! empty( $facebook ) ) : ?>
+			<a href="<?php echo esc_url( $facebook ); ?>" class="ntr-footer-social-link ntr-social-facebook" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Facebook', 'astra-child' ); ?>" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 6px; background-color: var(--ast-global-color-0, #046bd2); color: #ffffff; text-decoration: none;">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+			</a>
+		<?php endif; ?>
+		<?php if ( ! empty( $instagram ) ) : ?>
+			<a href="<?php echo esc_url( $instagram ); ?>" class="ntr-footer-social-link ntr-social-instagram" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Instagram', 'astra-child' ); ?>" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 6px; background-color: var(--ast-global-color-0, #046bd2); color: #ffffff; text-decoration: none;">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+			</a>
+		<?php endif; ?>
+		<?php if ( ! empty( $gbp_url ) ) : ?>
+			<a href="<?php echo esc_url( $gbp_url ); ?>" class="ntr-footer-social-link ntr-social-maps" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Google Maps', 'astra-child' ); ?>" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 6px; background-color: var(--ast-global-color-0, #046bd2); color: #ffffff; text-decoration: none;">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+			</a>
+		<?php endif; ?>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'ntr_footer_socials', 'ntr_shortcode_footer_socials' );
+

@@ -160,18 +160,17 @@ function ntr_seed_story_category_terms() {
 add_action( 'init', 'ntr_seed_story_category_terms', 20 );
 
 /**
- * 3. Register SCF Options Page: NTR Settings (ntr-settings)
+ * 3. Register SCF Options Page: NTR Theme Settings (under Appearance)
  */
 function ntr_register_scf_options_page() {
 	if ( function_exists( 'acf_add_options_page' ) ) {
 		acf_add_options_page( array(
-			'page_title' => __( 'NTR Settings', 'astra' ),
-			'menu_title' => __( 'NTR Settings', 'astra' ),
-			'menu_slug'  => 'ntr-settings',
-			'capability' => 'manage_options',
-			'icon_url'   => 'dashicons-heart',
-			'position'   => 59,
-			'redirect'   => false,
+			'page_title'  => __( 'NTR Theme Settings', 'astra-child' ),
+			'menu_title'  => __( 'NTR Theme Settings', 'astra-child' ),
+			'menu_slug'   => 'ntr-settings',
+			'parent_slug' => 'themes.php',
+			'capability'  => 'manage_options',
+			'redirect'    => false,
 		) );
 	}
 }
