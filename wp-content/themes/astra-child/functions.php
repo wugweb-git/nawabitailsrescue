@@ -151,3 +151,17 @@ add_filter( 'rank_math/json_ld', function( $data, $jsonld ) {
 
 	return $data;
 }, 99, 2 );
+
+/**
+ * Shortcode: [current_year]
+ * Returns current year (e.g. 2026) dynamically for footer copyright.
+ */
+function ntr_shortcode_current_year() {
+	return esc_html( gmdate( 'Y' ) );
+}
+add_shortcode( 'current_year', 'ntr_shortcode_current_year' );
+
+// Enable shortcode processing inside WordPress widget blocks and text widgets.
+add_filter( 'widget_text', 'do_shortcode' );
+add_filter( 'widget_block_content', 'do_shortcode' );
+

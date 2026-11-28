@@ -359,12 +359,12 @@ function ntr_shortcode_donate_box() {
 					<p class="ntr-card-sub"><?php esc_html_e( 'Domestic NEFT, RTGS, IMPS, and Net Banking', 'astra' ); ?></p>
 				</div>
 				<div class="ntr-donate-card-body">
-					<ul class="ntr-bank-details-list">
-						<li>
-							<span class="ntr-label"><?php esc_html_e( 'Account Name:', 'astra' ); ?></span>
-							<strong class="ntr-value"><?php echo esc_html( $bank_name ); ?></strong>
-						</li>
-						<?php if ( ! empty( $bank_acc_num ) ) : ?>
+					<?php if ( ! empty( $bank_acc_num ) ) : ?>
+						<ul class="ntr-bank-details-list">
+							<li>
+								<span class="ntr-label"><?php esc_html_e( 'Account Name:', 'astra' ); ?></span>
+								<strong class="ntr-value"><?php echo esc_html( $bank_name ); ?></strong>
+							</li>
 							<li>
 								<span class="ntr-label"><?php esc_html_e( 'Account Number:', 'astra' ); ?></span>
 								<div class="ntr-copy-inline">
@@ -374,29 +374,45 @@ function ntr_shortcode_donate_box() {
 									</button>
 								</div>
 							</li>
-						<?php endif; ?>
-						<?php if ( ! empty( $bank_ifsc ) ) : ?>
+							<?php if ( ! empty( $bank_ifsc ) ) : ?>
+								<li>
+									<span class="ntr-label"><?php esc_html_e( 'IFSC Code:', 'astra' ); ?></span>
+									<div class="ntr-copy-inline">
+										<code class="ntr-value"><?php echo esc_html( $bank_ifsc ); ?></code>
+										<button type="button" class="ntr-copy-btn ntr-copy-btn-sm" data-copy="<?php echo esc_attr( $bank_ifsc ); ?>">
+											<?php esc_html_e( 'Copy', 'astra' ); ?>
+										</button>
+									</div>
+								</li>
+							<?php endif; ?>
+							<?php if ( ! empty( $bank_branch ) ) : ?>
+								<li>
+									<span class="ntr-label"><?php esc_html_e( 'Bank & Branch:', 'astra' ); ?></span>
+									<span class="ntr-value"><?php echo esc_html( $bank_branch ); ?></span>
+								</li>
+							<?php endif; ?>
 							<li>
-								<span class="ntr-label"><?php esc_html_e( 'IFSC Code:', 'astra' ); ?></span>
-								<div class="ntr-copy-inline">
-									<code class="ntr-value"><?php echo esc_html( $bank_ifsc ); ?></code>
-									<button type="button" class="ntr-copy-btn ntr-copy-btn-sm" data-copy="<?php echo esc_attr( $bank_ifsc ); ?>">
-										<?php esc_html_e( 'Copy', 'astra' ); ?>
-									</button>
-								</div>
+								<span class="ntr-label"><?php esc_html_e( 'Account Type:', 'astra' ); ?></span>
+								<span class="ntr-value"><?php esc_html_e( 'Current Account', 'astra' ); ?></span>
 							</li>
-						<?php endif; ?>
-						<?php if ( ! empty( $bank_branch ) ) : ?>
-							<li>
-								<span class="ntr-label"><?php esc_html_e( 'Bank & Branch:', 'astra' ); ?></span>
-								<span class="ntr-value"><?php echo esc_html( $bank_branch ); ?></span>
-							</li>
-						<?php endif; ?>
-						<li>
-							<span class="ntr-label"><?php esc_html_e( 'Account Type:', 'astra' ); ?></span>
-							<span class="ntr-value"><?php esc_html_e( 'Current Account', 'astra' ); ?></span>
-						</li>
-					</ul>
+						</ul>
+					<?php else : ?>
+						<div class="ntr-bank-pending-note" style="padding: 18px 12px; text-align: center;">
+							<p style="color: #64748b; font-size: 0.95rem; line-height: 1.6; margin: 0 0 14px 0;">
+								<?php esc_html_e( 'Direct bank transfer details are being updated. Please use UPI or PayPal in the meantime.', 'astra' ); ?>
+							</p>
+							<div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+								<a href="#donate-methods" class="ntr-btn" style="font-size: 0.85rem; padding: 6px 14px; background: #046bd2; color: #ffffff !important; border-radius: 4px; text-decoration: none;">
+									<?php esc_html_e( 'Pay via UPI', 'astra' ); ?>
+								</a>
+								<?php if ( ! empty( $paypal_url ) ) : ?>
+									<a href="<?php echo esc_url( $paypal_url ); ?>" target="_blank" rel="noopener noreferrer" class="ntr-btn" style="font-size: 0.85rem; padding: 6px 14px; background: #0070ba; color: #ffffff !important; border-radius: 4px; text-decoration: none;">
+										<?php esc_html_e( 'Donate via PayPal', 'astra' ); ?>
+									</a>
+								<?php endif; ?>
+							</div>
+						</div>
+					<?php endif; ?>
 				</div>
 			</div>
 
