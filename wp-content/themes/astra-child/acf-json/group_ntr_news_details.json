@@ -1,0 +1,98 @@
+{
+    "key": "group_ntr_news_details",
+    "title": "News & Event Details",
+    "fields": [
+        {
+            "key": "field_ntr_news_source_name",
+            "label": "Source / Publication Name",
+            "name": "source_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "e.g., Hindustan Times, NDTV India, Nawabi Tails Rescue",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ntr_news_external_url",
+            "label": "External Article URL",
+            "name": "external_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Optional: when filled, the card links directly to the external article in a new tab",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_ntr_news_display_date",
+            "label": "Display Date",
+            "name": "display_date",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "e.g., Jan 12, 2026 or April 9, 2022",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ntr_news_external_image_url",
+            "label": "External Thumbnail URL",
+            "name": "external_image_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Optional fallback thumbnail URL if no local Featured Image is uploaded",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "ntr_news"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0
+}

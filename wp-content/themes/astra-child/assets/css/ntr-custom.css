@@ -1449,4 +1449,54 @@
 	text-decoration: underline;
 }
 
+.ntr-events-hero {
+	background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+	color: #ffffff;
+	padding: 64px 20px;
+	text-align: center;
+}
+
+.ntr-events-hero-inner {
+	max-width: 780px;
+	margin: 0 auto;
+}
+
+.ntr-events-eyebrow {
+	display: inline-block;
+	background: rgba(255, 255, 255, 0.14);
+	color: #e2e8f0;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 6px 14px;
+	border-radius: 999px;
+	margin-bottom: 16px;
+}
+
+.ntr-events-hero h1 {
+	color: #ffffff;
+	font-size: clamp(2rem, 4vw, 2.75rem);
+	font-weight: 800;
+	margin: 0 0 12px 0;
+	line-height: 1.2;
+}
+
+.ntr-events-hero p {
+	color: #cbd5e1;
+	font-size: 1.08rem;
+	line-height: 1.6;
+	margin: 0;
+}
+
+.ntr-milestones-section {
+	padding-bottom: 32px;
+}
+
+.ntr-news-empty {
+	text-align: center;
+	color: #64748b;
+	font-size: 1rem;
+}
+
 

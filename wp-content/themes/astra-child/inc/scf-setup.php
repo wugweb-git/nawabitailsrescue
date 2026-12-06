@@ -160,6 +160,123 @@ function ntr_seed_story_category_terms() {
 add_action( 'init', 'ntr_seed_story_category_terms', 20 );
 
 /**
+ * 2c. Register Custom Post Type: ntr_news ("News & Events")
+ */
+function ntr_register_cpt_ntr_news() {
+	$labels = array(
+		'name'                  => _x( 'News & Events', 'Post Type General Name', 'astra' ),
+		'singular_name'         => _x( 'News / Event', 'Post Type Singular Name', 'astra' ),
+		'menu_name'             => __( 'News & Events', 'astra' ),
+		'name_admin_bar'        => __( 'News / Event', 'astra' ),
+		'all_items'             => __( 'All News & Events', 'astra' ),
+		'add_new_item'          => __( 'Add New News / Event', 'astra' ),
+		'add_new'               => __( 'Add New', 'astra' ),
+		'new_item'              => __( 'New News / Event', 'astra' ),
+		'edit_item'             => __( 'Edit News / Event', 'astra' ),
+		'update_item'           => __( 'Update News / Event', 'astra' ),
+		'view_item'             => __( 'View News / Event', 'astra' ),
+		'search_items'          => __( 'Search News & Events', 'astra' ),
+		'not_found'             => __( 'Not found', 'astra' ),
+		'not_found_in_trash'    => __( 'Not found in Trash', 'astra' ),
+	);
+
+	$args = array(
+		'label'               => __( 'News & Events', 'astra' ),
+		'description'         => __( 'Press coverage, community events, adoption drives, and shelter milestones', 'astra' ),
+		'labels'              => $labels,
+		'supports'            => array( 'title', 'editor', 'excerpt', 'thumbnail' ),
+		'taxonomies'          => array( 'news_type' ),
+		'hierarchical'        => false,
+		'public'              => true,
+		'show_ui'             => true,
+		'show_in_menu'        => true,
+		'menu_position'       => 6,
+		'menu_icon'           => 'dashicons-megaphone',
+		'show_in_admin_bar'   => true,
+		'show_in_nav_menus'   => true,
+		'can_export'          => true,
+		'has_archive'         => false,
+		'exclude_from_search' => false,
+		'publicly_queryable'  => true,
+		'capability_type'     => 'post',
+		'show_in_rest'        => true,
+		'rewrite'             => array(
+			'slug'       => 'news-item',
+			'with_front' => false,
+		),
+	);
+
+	register_post_type( 'ntr_news', $args );
+}
+add_action( 'init', 'ntr_register_cpt_ntr_news', 0 );
+
+/**
+ * 2d. Register Custom Taxonomy: news_type ("News Type")
+ */
+function ntr_register_taxonomy_news_type() {
+	$labels = array(
+		'name'              => _x( 'News Types', 'Taxonomy General Name', 'astra' ),
+		'singular_name'     => _x( 'News Type', 'Taxonomy Singular Name', 'astra' ),
+		'menu_name'         => __( 'News Types', 'astra' ),
+		'all_items'         => __( 'All News Types', 'astra' ),
+		'parent_item'       => __( 'Parent News Type', 'astra' ),
+		'parent_item_colon' => __( 'Parent News Type:', 'astra' ),
+		'new_item_name'     => __( 'New News Type Name', 'astra' ),
+		'add_new_item'      => __( 'Add New News Type', 'astra' ),
+		'edit_item'         => __( 'Edit News Type', 'astra' ),
+		'update_item'       => __( 'Update News Type', 'astra' ),
+		'search_items'      => __( 'Search News Types', 'astra' ),
+		'not_found'         => __( 'Not Found', 'astra' ),
+	);
+
+	$args = array(
+		'labels'            => $labels,
+		'hierarchical'      => true,
+		'public'            => true,
+		'show_ui'           => true,
+		'show_admin_column' => true,
+		'show_in_nav_menus' => true,
+		'show_in_rest'      => true,
+		'rewrite'           => array(
+			'slug'         => 'news-type',
+			'with_front'   => false,
+			'hierarchical' => true,
+		),
+	);
+
+	register_taxonomy( 'news_type', array( 'ntr_news' ), $args );
+}
+add_action( 'init', 'ntr_register_taxonomy_news_type', 0 );
+
+/**
+ * 2e. Auto-seed Default Terms for news_type
+ */
+function ntr_seed_news_type_terms() {
+	if ( ! taxonomy_exists( 'news_type' ) ) {
+		return;
+	}
+
+	$default_terms = array(
+		'press-coverage' => 'Press Coverage',
+		'events-drives'  => 'Events & Drives',
+		'milestones'     => 'Milestones',
+	);
+
+	foreach ( $default_terms as $slug => $name ) {
+		if ( ! term_exists( $slug, 'news_type' ) && ! term_exists( $name, 'news_type' ) ) {
+			wp_insert_term(
+				$name,
+				'news_type',
+				array(
+					'slug' => $slug,
+				)
+			);
+		}
+	}
+}
+add_action( 'init', 'ntr_seed_news_type_terms', 20 );
+
+/**
  * 3. Register SCF Options Page: NTR Theme Settings (under Appearance)
  */
 function ntr_register_scf_options_page() {
@@ -533,6 +650,57 @@ function ntr_register_scf_field_groups() {
 					'param'    => 'options_page',
 					'operator' => '==',
 					'value'    => 'ntr-settings',
+				),
+			),
+		),
+		'menu_order'            => 0,
+		'position'              => 'normal',
+		'style'                 => 'default',
+		'label_placement'       => 'top',
+		'instruction_placement' => 'label',
+		'active'                => true,
+	) );
+
+	// Field Group 3: News & Event Details (on ntr_news CPT)
+	acf_add_local_field_group( array(
+		'key'                   => 'group_ntr_news_details',
+		'title'                 => __( 'News & Event Details', 'astra' ),
+		'fields'                => array(
+			array(
+				'key'          => 'field_ntr_news_source_name',
+				'label'        => __( 'Source / Publication Name', 'astra' ),
+				'name'         => 'source_name',
+				'type'         => 'text',
+				'instructions' => __( 'e.g., Hindustan Times, NDTV India, Nawabi Tails Rescue', 'astra' ),
+			),
+			array(
+				'key'          => 'field_ntr_news_external_url',
+				'label'        => __( 'External Article URL', 'astra' ),
+				'name'         => 'external_url',
+				'type'         => 'url',
+				'instructions' => __( 'Optional: when filled, the card links directly to the external article in a new tab', 'astra' ),
+			),
+			array(
+				'key'          => 'field_ntr_news_display_date',
+				'label'        => __( 'Display Date', 'astra' ),
+				'name'         => 'display_date',
+				'type'         => 'text',
+				'instructions' => __( 'e.g., Jan 12, 2026 or April 9, 2022', 'astra' ),
+			),
+			array(
+				'key'          => 'field_ntr_news_external_image_url',
+				'label'        => __( 'External Thumbnail URL', 'astra' ),
+				'name'         => 'external_image_url',
+				'type'         => 'url',
+				'instructions' => __( 'Optional fallback thumbnail URL if no local Featured Image is uploaded', 'astra' ),
+			),
+		),
+		'location'              => array(
+			array(
+				array(
+					'param'    => 'post_type',
+					'operator' => '==',
+					'value'    => 'ntr_news',
 				),
 			),
 		),
