@@ -124,7 +124,9 @@ $milestones_query = new WP_Query( array(
 			the_post();
 			if ( '' !== trim( wp_strip_all_tags( get_the_content() ) ) ) {
 				$has_editable_content = true;
+				echo '<div class="entry-content clear">';
 				the_content();
+				echo '</div>';
 			}
 		endwhile;
 
@@ -144,7 +146,6 @@ $milestones_query = new WP_Query( array(
 		<section class="ntr-press-section" aria-label="<?php esc_attr_e( 'In the News and Media', 'astra-child' ); ?>">
 			<div class="ntr-press-header">
 				<h2><?php esc_html_e( 'In the News & Media', 'astra-child' ); ?></h2>
-				<p><?php esc_html_e( 'National and regional press coverage highlighting our rescues, advocacy, and shelter sanctuary in Lucknow.', 'astra-child' ); ?></p>
 			</div>
 			<?php ntr_render_news_cards( $press_query, __( 'Press Coverage', 'astra-child' ) ); ?>
 		</section>
