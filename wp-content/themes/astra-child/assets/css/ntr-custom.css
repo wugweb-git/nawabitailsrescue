@@ -1712,4 +1712,37 @@
 	color: #0f172a;
 }
 
+/* Accessible High-Contrast Links on Light & Gold Backgrounds */
+.entry-content a:not(.ntr-btn):not(.wp-block-button__link):not(.uagb-buttons-repeater):not(.ntr-press-link),
+.ntr-legal-doc a,
+.ntr-legal-footer a,
+.ntr-contact-card a {
+	color: #b45309;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.entry-content a:not(.ntr-btn):not(.wp-block-button__link):not(.uagb-buttons-repeater):not(.ntr-press-link):hover,
+.ntr-legal-doc a:hover,
+.ntr-legal-footer a:hover,
+.ntr-contact-card a:hover {
+	color: #92400e;
+}
+
+/* Dark link inside yellow hero box on /blog/ */
+.uagb-block-1dc429c0 a {
+	color: #0f172a !important;
+	text-decoration: underline;
+	font-weight: 700;
+}
+
+/* Ensure Copy buttons on /donate/ have high contrast */
+.ntr-copy-btn,
+.ntr-donate-section button:not(.ntr-btn) {
+	color: #0f172a !important;
+	background: #fef3c7;
+	border: 1px solid #d97706;
+	font-weight: 700;
+}
+
 
