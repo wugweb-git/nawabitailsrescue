@@ -1490,6 +1490,21 @@
 	margin: 0;
 }
 
+/* Full-bleed edge-to-edge hero & high-contrast text backdrop on /events/ */
+.ntr-events-page .entry-content > .alignfull {
+	width: 100vw;
+	max-width: 100vw;
+	margin-left: calc(50% - 50vw);
+	margin-right: calc(50% - 50vw);
+}
+
+.ntr-events-page .uagb-block-300e09fe {
+	background: rgba(255, 255, 255, 0.88) !important;
+	backdrop-filter: blur(4px);
+	border-radius: 12px;
+	padding: 28px 32px !important;
+}
+
 .ntr-milestones-section {
 	padding-bottom: 32px;
 }
