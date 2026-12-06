@@ -341,9 +341,9 @@ function ntr_shortcode_donate_box() {
 
 					<?php if ( ! empty( $upi_id ) ) : ?>
 						<div class="ntr-copy-row">
-							<span class="ntr-copy-label"><?php esc_html_e( 'UPI ID / VPA:', 'astra' ); ?></span>
+							<span class="ntr-copy-label"><?php esc_html_e( 'GPay / Paytm / PhonePe:', 'astra' ); ?></span>
 							<code class="ntr-copy-code"><?php echo esc_html( $upi_id ); ?></code>
-							<button type="button" class="ntr-copy-btn" data-copy="<?php echo esc_attr( $upi_id ); ?>" aria-label="<?php esc_attr_e( 'Copy UPI ID', 'astra' ); ?>">
+							<button type="button" class="ntr-copy-btn" data-copy="<?php echo esc_attr( $upi_id ); ?>" aria-label="<?php esc_attr_e( 'Copy UPI Number / ID', 'astra' ); ?>">
 								<?php esc_html_e( 'Copy UPI ID', 'astra' ); ?>
 							</button>
 						</div>
