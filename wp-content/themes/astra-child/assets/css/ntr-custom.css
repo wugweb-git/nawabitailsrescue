@@ -683,7 +683,7 @@
 
 .ntr-page-hero h1 {
 	font-family: 'Rubik', sans-serif;
-	font-size: clamp(2rem, 4vw, 3rem);
+	font-size: clamp(2rem, 3.5vw, 3rem) !important;
 	font-weight: 600;
 	color: var(--ast-global-color-2, #0f172a);
 	margin: 0 0 12px 0;
@@ -778,7 +778,7 @@
 
 .ntr-section-title {
 	font-family: 'Rubik', sans-serif;
-	font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+	font-size: clamp(1.6rem, 2.8vw, 2.375rem) !important;
 	font-weight: 600;
 	color: #0f172a;
 	margin: 0 0 8px 0;
