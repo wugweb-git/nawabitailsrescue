@@ -82,9 +82,9 @@
 }
 
 .ntr-copy-btn.copied {
-	background: #16a34a !important;
+	background: #15803d !important;
 	color: #ffffff !important;
-	border-color: #16a34a !important;
+	border-color: #15803d !important;
 }
 
 .ntr-copy-btn-sm {
@@ -553,7 +553,7 @@
 
 .ntr-tax-badge {
 	display: inline-block;
-	background: #16a34a;
+	background: #15803d;
 	color: #ffffff;
 	font-size: 0.75rem;
 	font-weight: 700;
@@ -607,7 +607,7 @@
 	margin-top: 16px;
 	padding: 14px 16px;
 	background: #ffffff;
-	border-left: 4px solid #16a34a;
+	border-left: 4px solid #15803d;
 	border-radius: 4px;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
@@ -886,7 +886,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	background: #16a34a;
+	background: #15803d;
 	color: #ffffff;
 	padding: 8px 20px;
 	border-radius: 30px;
@@ -946,7 +946,7 @@
 
 .ntr-service-card p {
 	font-size: 0.92rem;
-	color: #64748b;
+	color: #475569;
 	line-height: 1.5;
 	margin: 0;
 }
@@ -995,7 +995,7 @@
 }
 
 .ntr-check-icon {
-	color: #16a34a;
+	color: #15803d;
 	font-weight: 800;
 	font-size: 1.1rem;
 	flex-shrink: 0;
@@ -1160,7 +1160,7 @@
 
 .ntr-action-card p {
 	font-size: 0.95rem;
-	color: #64748b;
+	color: #475569;
 	line-height: 1.55;
 	margin: 0;
 	flex-grow: 1;
@@ -1202,7 +1202,7 @@
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
-	color: #64748b;
+	color: #475569;
 	margin-bottom: 4px;
 }
 
@@ -1336,7 +1336,7 @@
 }
 
 .ntr-press-header p {
-	color: #64748b;
+	color: #475569;
 	font-size: 1.02rem;
 	margin: 0 auto;
 	max-width: 680px;
@@ -1416,7 +1416,7 @@
 
 .ntr-press-date {
 	font-size: 0.85rem;
-	color: #64748b;
+	color: #475569;
 	font-weight: 600;
 }
 
@@ -1513,7 +1513,7 @@
 
 .ntr-news-empty {
 	text-align: center;
-	color: #64748b;
+	color: #475569;
 	font-size: 1rem;
 }
 
@@ -1649,7 +1649,7 @@
 	gap: 8px;
 	font-size: 0.85rem;
 	font-weight: 600;
-	color: #64748b;
+	color: #475569;
 	margin-bottom: 20px;
 	padding-bottom: 14px;
 	border-bottom: 1px solid #e2e8f0;
@@ -1706,7 +1706,7 @@
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
-	color: #64748b;
+	color: #475569;
 }
 
 .ntr-story-profile-val {
@@ -1910,4 +1910,52 @@
 	color: var(--ast-global-color-2, #0f172a);
 }
 
+/* Additional Accessibility, Tap-Target & About-Us Image Fixes */
+.entry-content a[href^="tel:"],
+.entry-content a[href^="mailto:"],
+.ntr-contact-card a[href^="tel:"],
+.ntr-contact-card a[href^="mailto:"],
+.ntr-80g-box a {
+	color: #0369a1 !important;
+}
 
+.single-post .ast-terms-link a,
+.single-post .post-navigation a {
+	color: #92400e !important;
+}
+
+a.ntr-press-link,
+.uagb-text-link {
+	min-height: 44px;
+	display: inline-flex !important;
+	align-items: center;
+}
+
+.ntr-footer-social-link {
+	min-width: 44px !important;
+	min-height: 44px !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+}
+
+@media (max-width: 767px) {
+	.site-footer a:not(.ntr-footer-social-link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+
+.uagb-buttons-wrap,
+.ntr-contact-card-body {
+	gap: 10px !important;
+}
+
+/* Fix squeezed 69x460px team/about images on /about-us/ */
+.page-id-1042 .wp-block-uagb-image img {
+	width: 100% !important;
+	height: auto !important;
+	max-width: 420px;
+	object-fit: cover;
+}
