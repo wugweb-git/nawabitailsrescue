@@ -349,6 +349,14 @@ function ntr_register_scf_field_groups() {
 				'instructions'  => __( 'Official contact email', 'astra' ),
 			),
 			array(
+				'key'           => 'field_founder_email',
+				'label'         => __( 'Founder / Secondary Email', 'astra' ),
+				'name'          => 'founder_email',
+				'type'          => 'email',
+				'default_value' => 'dr.vishakhashukla@nawabitailsrescue.org',
+				'instructions'  => __( 'Founder / direct outreach email', 'astra' ),
+			),
+			array(
 				'key'          => 'field_instagram_url',
 				'label'        => __( 'Instagram URL', 'astra' ),
 				'name'         => 'instagram_url',
@@ -396,11 +404,12 @@ function ntr_register_scf_field_groups() {
 				'rows'          => 3,
 			),
 			array(
-				'key'          => 'field_opd_timings',
-				'label'        => __( 'OPD Timings', 'astra' ),
-				'name'         => 'opd_timings',
-				'type'         => 'text',
-				'instructions' => __( 'Shelter OPD and visiting hours (e.g., Mon - Sat: 10:00 AM - 4:00 PM)', 'astra' ),
+				'key'           => 'field_opd_timings',
+				'label'         => __( 'OPD Timings', 'astra' ),
+				'name'          => 'opd_timings',
+				'type'          => 'text',
+				'default_value' => '8:00 AM – 11:00 AM (Monday to Saturday)',
+				'instructions'  => __( 'Shelter OPD and visiting hours (e.g., 8:00 AM – 11:00 AM (Monday to Saturday))', 'astra' ),
 			),
 			array(
 				'key'           => 'field_shelter_hours',
