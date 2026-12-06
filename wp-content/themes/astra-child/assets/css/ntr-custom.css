@@ -1439,7 +1439,7 @@
 	align-items: center;
 	gap: 6px;
 	margin-top: 8px;
-	color: var(--ast-global-color-0, #046bd2);
+	color: #b45309;
 	font-weight: 700;
 	font-size: 0.95rem;
 	text-decoration: none;
@@ -1450,10 +1450,11 @@
 }
 
 .ntr-events-hero {
-	background: linear-gradient(135deg, var(--ast-global-color-2, #0f172a) 0%, var(--ast-global-color-0, #046bd2) 100%);
+	background: linear-gradient(135deg, var(--ast-global-color-2, #0f172a) 0%, var(--ast-global-color-7, #141004) 100%);
 	color: #ffffff;
 	padding: 64px 20px;
 	text-align: center;
+	border-bottom: 4px solid var(--ast-global-color-0, #fadd70);
 }
 
 .ntr-events-hero-inner {
@@ -1699,7 +1700,7 @@
 
 .ntr-story-progress-box {
 	background: #f8fafc;
-	border-left: 4px solid var(--ast-global-color-0, #046bd2);
+	border-left: 4px solid var(--ast-global-color-1, #d09a40);
 	padding: 18px 20px;
 	border-radius: 0 10px 10px 0;
 	margin-top: 24px;

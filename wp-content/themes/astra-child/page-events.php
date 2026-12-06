@@ -118,13 +118,28 @@ $milestones_query = new WP_Query( array(
 <div id="primary" class="content-area primary ntr-events-page">
 	<main id="main" class="site-main">
 
-		<section class="ntr-events-hero" aria-label="<?php esc_attr_e( 'News & Events', 'astra-child' ); ?>">
-			<div class="ntr-events-hero-inner">
-				<span class="ntr-events-eyebrow"><?php esc_html_e( 'Nawabi Tails Rescue Foundation • Lucknow', 'astra-child' ); ?></span>
-				<h1><?php esc_html_e( 'News & Events', 'astra-child' ); ?></h1>
-				<p><?php esc_html_e( 'Media coverage, community initiatives, adoption drives, and milestones from Nawabi Tails Rescue Foundation in Lucknow.', 'astra-child' ); ?></p>
-			</div>
-		</section>
+		<?php
+		$has_editable_content = false;
+		while ( have_posts() ) :
+			the_post();
+			if ( '' !== trim( wp_strip_all_tags( get_the_content() ) ) ) {
+				$has_editable_content = true;
+				the_content();
+			}
+		endwhile;
+
+		if ( ! $has_editable_content ) :
+			?>
+			<section class="ntr-events-hero" aria-label="<?php esc_attr_e( 'News & Events', 'astra-child' ); ?>">
+				<div class="ntr-events-hero-inner">
+					<span class="ntr-events-eyebrow"><?php esc_html_e( 'Nawabi Tails Rescue Foundation • Lucknow', 'astra-child' ); ?></span>
+					<h1><?php esc_html_e( 'News & Events', 'astra-child' ); ?></h1>
+					<p><?php esc_html_e( 'Media coverage, community initiatives, adoption drives, and milestones from Nawabi Tails Rescue Foundation in Lucknow.', 'astra-child' ); ?></p>
+				</div>
+			</section>
+			<?php
+		endif;
+		?>
 
 		<section class="ntr-press-section" aria-label="<?php esc_attr_e( 'In the News and Media', 'astra-child' ); ?>">
 			<div class="ntr-press-header">
