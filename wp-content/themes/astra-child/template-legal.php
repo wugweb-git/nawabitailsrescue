@@ -51,7 +51,7 @@ while ( have_posts() ) :
 				<footer class="ntr-legal-footer">
 					<p>
 						<strong><?php esc_html_e( 'Nawabi Tails Rescue Foundation', 'astra-child' ); ?></strong><br>
-						<?php esc_html_e( 'Sandhu Farms Road, Makhdoompur Kaithi, Lucknow, Uttar Pradesh 226024, India', 'astra-child' ); ?><br>
+						<?php esc_html_e( 'Sandhu Farms Road, Makhdoompur Kaithi, Lucknow, Uttar Pradesh 226301, India', 'astra-child' ); ?><br>
 						<?php esc_html_e( 'Email:', 'astra-child' ); ?>
 						<a href="mailto:<?php echo esc_attr( $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a>
 						&nbsp;|&nbsp;
