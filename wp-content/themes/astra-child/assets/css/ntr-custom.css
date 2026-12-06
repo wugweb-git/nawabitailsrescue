@@ -1609,4 +1609,106 @@
 	}
 }
 
+/* Legal Page Template (template-legal.php) */
+.ntr-legal-page {
+	padding: 48px 20px 64px;
+	background: #f8fafc;
+}
+
+.ntr-legal-doc {
+	max-width: 780px;
+	margin: 0 auto;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	padding: 40px 36px;
+	box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.ntr-legal-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: #64748b;
+	margin-bottom: 20px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.ntr-legal-content h1 {
+	font-size: clamp(1.75rem, 3vw, 2.25rem);
+	font-weight: 800;
+	color: #0f172a;
+	margin-top: 0;
+}
+
+.ntr-legal-content h2 {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #0f172a;
+	margin-top: 28px;
+}
+
+.ntr-legal-content p, .ntr-legal-content li {
+	color: #334155;
+	line-height: 1.7;
+}
+
+.ntr-legal-footer {
+	margin-top: 32px;
+	padding-top: 20px;
+	border-top: 1px solid #e2e8f0;
+	font-size: 0.92rem;
+	color: #475569;
+	line-height: 1.65;
+}
+
+/* Shelter Story Profile Grid (template-post-story.php) */
+.ntr-story-profile-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 12px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	padding: 18px;
+	margin-bottom: 24px;
+}
+
+.ntr-story-profile-item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.ntr-story-profile-label {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #64748b;
+}
+
+.ntr-story-profile-val {
+	font-size: 0.98rem;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.ntr-story-progress-box {
+	background: #f8fafc;
+	border-left: 4px solid var(--ast-global-color-0, #046bd2);
+	padding: 18px 20px;
+	border-radius: 0 10px 10px 0;
+	margin-top: 24px;
+}
+
+.ntr-story-progress-box h3 {
+	margin-top: 0;
+	font-size: 1.1rem;
+	color: #0f172a;
+}
+
 

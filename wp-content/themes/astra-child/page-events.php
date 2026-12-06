@@ -3,7 +3,7 @@
  * Custom Page Template for News & Events (/events/, Page ID 1509)
  *
  * Dynamically renders Press Coverage and Community Events & Milestones
- * from the `ntr_news` custom post type and `news_type` taxonomy.
+ * from native WordPress `post` items in `news-events` categories.
  *
  * @package Astra_Child
  */
@@ -97,33 +97,21 @@ function ntr_render_news_cards( $query, $default_badge = 'Update' ) {
 }
 
 $press_query = new WP_Query( array(
-	'post_type'      => 'ntr_news',
+	'post_type'      => 'post',
 	'post_status'    => 'publish',
 	'posts_per_page' => -1,
 	'orderby'        => 'date',
 	'order'          => 'DESC',
-	'tax_query'      => array(
-		array(
-			'taxonomy' => 'news_type',
-			'field'    => 'slug',
-			'terms'    => 'press-coverage',
-		),
-	),
+	'category_name'  => 'press-coverage',
 ) );
 
 $milestones_query = new WP_Query( array(
-	'post_type'      => 'ntr_news',
+	'post_type'      => 'post',
 	'post_status'    => 'publish',
 	'posts_per_page' => -1,
 	'orderby'        => 'date',
 	'order'          => 'DESC',
-	'tax_query'      => array(
-		array(
-			'taxonomy' => 'news_type',
-			'field'    => 'slug',
-			'terms'    => array( 'events-drives', 'milestones' ),
-		),
-	),
+	'category_name'  => 'events-drives,milestones',
 ) );
 ?>
 

@@ -94,22 +94,13 @@ function ntr_shortcode_shelter_grid( $atts ) {
 	$category = sanitize_title( $atts['category'] );
 
 	$args = array(
-		'post_type'      => 'shelter_story',
+		'post_type'      => 'post',
 		'post_status'    => 'publish',
 		'posts_per_page' => $limit,
 		'orderby'        => 'date',
 		'order'          => 'DESC',
+		'category_name'  => ! empty( $category ) ? $category : 'shelter-stories',
 	);
-
-	if ( ! empty( $category ) ) {
-		$args['tax_query'] = array(
-			array(
-				'taxonomy' => 'story_category',
-				'field'    => 'slug',
-				'terms'    => $category,
-			),
-		);
-	}
 
 	$query = new WP_Query( $args );
 	$whatsapp_number = ntr_clean_whatsapp_number( ntr_get_option( 'whatsapp_number', '917905934763' ) );

@@ -3,11 +3,10 @@
  * Secure Custom Fields (SCF) & Content Architecture Setup for Nawabi Tails Rescue
  *
  * Registers:
- * - Custom Post Type: shelter_story ("Shelter Stories")
- * - Custom Taxonomy: story_category ("Story Categories") with auto-seeded terms
- * - SCF Field Group: Shelter Story Details
+ * - SCF Field Group: Shelter Story Details (posts in `shelter-stories` & child categories)
  * - SCF Options Page: "NTR Settings" (ntr-settings)
  * - SCF Field Group: NTR Global Settings (Impact Metrics, Contact & Social, Legal & Footer, Donation Details)
+ * - SCF Field Group: News & Event Details (posts in `news-events` & child categories)
  *
  * @package Astra
  * @subpackage NTR
@@ -16,265 +15,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
-
-/**
- * 1. Register Custom Post Type: shelter_story
- */
-function ntr_register_cpt_shelter_story() {
-	$labels = array(
-		'name'                  => _x( 'Shelter Stories', 'Post Type General Name', 'astra' ),
-		'singular_name'         => _x( 'Shelter Story', 'Post Type Singular Name', 'astra' ),
-		'menu_name'             => __( 'Shelter Stories', 'astra' ),
-		'name_admin_bar'        => __( 'Shelter Story', 'astra' ),
-		'archives'              => __( 'Story Archives', 'astra' ),
-		'attributes'            => __( 'Story Attributes', 'astra' ),
-		'parent_item_colon'     => __( 'Parent Story:', 'astra' ),
-		'all_items'             => __( 'All Shelter Stories', 'astra' ),
-		'add_new_item'          => __( 'Add New Shelter Story', 'astra' ),
-		'add_new'               => __( 'Add New', 'astra' ),
-		'new_item'              => __( 'New Shelter Story', 'astra' ),
-		'edit_item'             => __( 'Edit Shelter Story', 'astra' ),
-		'update_item'           => __( 'Update Shelter Story', 'astra' ),
-		'view_item'             => __( 'View Shelter Story', 'astra' ),
-		'view_items'            => __( 'View Shelter Stories', 'astra' ),
-		'search_items'          => __( 'Search Shelter Stories', 'astra' ),
-		'not_found'             => __( 'No shelter stories found', 'astra' ),
-		'not_found_in_trash'    => __( 'No shelter stories found in Trash', 'astra' ),
-		'featured_image'        => __( 'Animal / Story Photo', 'astra' ),
-		'set_featured_image'    => __( 'Set animal/story photo', 'astra' ),
-		'remove_featured_image' => __( 'Remove photo', 'astra' ),
-		'use_featured_image'    => __( 'Use as story photo', 'astra' ),
-		'insert_into_item'      => __( 'Insert into story', 'astra' ),
-		'uploaded_to_this_item' => __( 'Uploaded to this story', 'astra' ),
-		'items_list'            => __( 'Stories list', 'astra' ),
-		'items_list_navigation' => __( 'Stories list navigation', 'astra' ),
-		'filter_items_list'     => __( 'Filter stories list', 'astra' ),
-	);
-
-	$args = array(
-		'label'                 => __( 'Shelter Story', 'astra' ),
-		'description'           => __( 'Rescue, rehabilitation, and adoption stories for Nawabi Tails Rescue', 'astra' ),
-		'labels'                => $labels,
-		'supports'              => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ),
-		'taxonomies'            => array( 'story_category' ),
-		'hierarchical'          => false,
-		'public'                => true,
-		'show_ui'               => true,
-		'show_in_menu'          => true,
-		'menu_position'         => 5,
-		'menu_icon'             => 'dashicons-pets',
-		'show_in_admin_bar'     => true,
-		'show_in_nav_menus'     => true,
-		'can_export'            => true,
-		'has_archive'           => 'shelter-stories',
-		'exclude_from_search'   => false,
-		'publicly_queryable'    => true,
-		'capability_type'       => 'post',
-		'show_in_rest'          => true,
-		'rewrite'               => array(
-			'slug'       => 'shelter-stories',
-			'with_front' => false,
-		),
-	);
-
-	register_post_type( 'shelter_story', $args );
-}
-add_action( 'init', 'ntr_register_cpt_shelter_story', 0 );
-
-/**
- * 2. Register Custom Taxonomy: story_category
- */
-function ntr_register_taxonomy_story_category() {
-	$labels = array(
-		'name'                       => _x( 'Story Categories', 'Taxonomy General Name', 'astra' ),
-		'singular_name'              => _x( 'Story Category', 'Taxonomy Singular Name', 'astra' ),
-		'menu_name'                  => __( 'Categories', 'astra' ),
-		'all_items'                  => __( 'All Story Categories', 'astra' ),
-		'parent_item'                => __( 'Parent Category', 'astra' ),
-		'parent_item_colon'          => __( 'Parent Category:', 'astra' ),
-		'new_item_name'              => __( 'New Category Name', 'astra' ),
-		'add_new_item'               => __( 'Add New Category', 'astra' ),
-		'edit_item'                  => __( 'Edit Category', 'astra' ),
-		'update_item'                => __( 'Update Category', 'astra' ),
-		'view_item'                  => __( 'View Category', 'astra' ),
-		'separate_items_with_commas' => __( 'Separate categories with commas', 'astra' ),
-		'add_or_remove_items'        => __( 'Add or remove categories', 'astra' ),
-		'choose_from_most_used'      => __( 'Choose from the most used', 'astra' ),
-		'popular_items'              => __( 'Popular Categories', 'astra' ),
-		'search_items'               => __( 'Search Categories', 'astra' ),
-		'not_found'                  => __( 'Not Found', 'astra' ),
-		'no_terms'                   => __( 'No categories', 'astra' ),
-		'items_list'                 => __( 'Categories list', 'astra' ),
-		'items_list_navigation'      => __( 'Categories list navigation', 'astra' ),
-	);
-
-	$args = array(
-		'labels'                     => $labels,
-		'hierarchical'               => true,
-		'public'                     => true,
-		'show_ui'                    => true,
-		'show_admin_column'          => true,
-		'show_in_nav_menus'          => true,
-		'show_tagcloud'              => true,
-		'show_in_rest'               => true,
-		'rewrite'                    => array(
-			'slug'         => 'story-category',
-			'with_front'   => false,
-			'hierarchical' => true,
-		),
-	);
-
-	register_taxonomy( 'story_category', array( 'shelter_story' ), $args );
-}
-add_action( 'init', 'ntr_register_taxonomy_story_category', 0 );
-
-/**
- * 2b. Auto-seed 6 Default Terms for story_category
- */
-function ntr_seed_story_category_terms() {
-	if ( ! taxonomy_exists( 'story_category' ) ) {
-		return;
-	}
-
-	$default_terms = array(
-		'rescues-new-arrivals'       => 'Rescues & New Arrivals',
-		'recovery-rehabilitation'    => 'Recovery & Rehabilitation',
-		'adoptions'                  => 'Adoptions',
-		'waiting-for-a-family'       => 'Waiting for a Family',
-		'lifelong-residents'         => 'Lifelong Residents',
-		'the-ones-we-couldnt-save'   => "The Ones We Couldn't Save",
-	);
-
-	foreach ( $default_terms as $slug => $name ) {
-		if ( ! term_exists( $slug, 'story_category' ) && ! term_exists( $name, 'story_category' ) ) {
-			wp_insert_term(
-				$name,
-				'story_category',
-				array(
-					'slug' => $slug,
-				)
-			);
-		}
-	}
-}
-add_action( 'init', 'ntr_seed_story_category_terms', 20 );
-
-/**
- * 2c. Register Custom Post Type: ntr_news ("News & Events")
- */
-function ntr_register_cpt_ntr_news() {
-	$labels = array(
-		'name'                  => _x( 'News & Events', 'Post Type General Name', 'astra' ),
-		'singular_name'         => _x( 'News / Event', 'Post Type Singular Name', 'astra' ),
-		'menu_name'             => __( 'News & Events', 'astra' ),
-		'name_admin_bar'        => __( 'News / Event', 'astra' ),
-		'all_items'             => __( 'All News & Events', 'astra' ),
-		'add_new_item'          => __( 'Add New News / Event', 'astra' ),
-		'add_new'               => __( 'Add New', 'astra' ),
-		'new_item'              => __( 'New News / Event', 'astra' ),
-		'edit_item'             => __( 'Edit News / Event', 'astra' ),
-		'update_item'           => __( 'Update News / Event', 'astra' ),
-		'view_item'             => __( 'View News / Event', 'astra' ),
-		'search_items'          => __( 'Search News & Events', 'astra' ),
-		'not_found'             => __( 'Not found', 'astra' ),
-		'not_found_in_trash'    => __( 'Not found in Trash', 'astra' ),
-	);
-
-	$args = array(
-		'label'               => __( 'News & Events', 'astra' ),
-		'description'         => __( 'Press coverage, community events, adoption drives, and shelter milestones', 'astra' ),
-		'labels'              => $labels,
-		'supports'            => array( 'title', 'editor', 'excerpt', 'thumbnail' ),
-		'taxonomies'          => array( 'news_type' ),
-		'hierarchical'        => false,
-		'public'              => true,
-		'show_ui'             => true,
-		'show_in_menu'        => true,
-		'menu_position'       => 6,
-		'menu_icon'           => 'dashicons-megaphone',
-		'show_in_admin_bar'   => true,
-		'show_in_nav_menus'   => true,
-		'can_export'          => true,
-		'has_archive'         => false,
-		'exclude_from_search' => false,
-		'publicly_queryable'  => true,
-		'capability_type'     => 'post',
-		'show_in_rest'        => true,
-		'rewrite'             => array(
-			'slug'       => 'news-item',
-			'with_front' => false,
-		),
-	);
-
-	register_post_type( 'ntr_news', $args );
-}
-add_action( 'init', 'ntr_register_cpt_ntr_news', 0 );
-
-/**
- * 2d. Register Custom Taxonomy: news_type ("News Type")
- */
-function ntr_register_taxonomy_news_type() {
-	$labels = array(
-		'name'              => _x( 'News Types', 'Taxonomy General Name', 'astra' ),
-		'singular_name'     => _x( 'News Type', 'Taxonomy Singular Name', 'astra' ),
-		'menu_name'         => __( 'News Types', 'astra' ),
-		'all_items'         => __( 'All News Types', 'astra' ),
-		'parent_item'       => __( 'Parent News Type', 'astra' ),
-		'parent_item_colon' => __( 'Parent News Type:', 'astra' ),
-		'new_item_name'     => __( 'New News Type Name', 'astra' ),
-		'add_new_item'      => __( 'Add New News Type', 'astra' ),
-		'edit_item'         => __( 'Edit News Type', 'astra' ),
-		'update_item'       => __( 'Update News Type', 'astra' ),
-		'search_items'      => __( 'Search News Types', 'astra' ),
-		'not_found'         => __( 'Not Found', 'astra' ),
-	);
-
-	$args = array(
-		'labels'            => $labels,
-		'hierarchical'      => true,
-		'public'            => true,
-		'show_ui'           => true,
-		'show_admin_column' => true,
-		'show_in_nav_menus' => true,
-		'show_in_rest'      => true,
-		'rewrite'           => array(
-			'slug'         => 'news-type',
-			'with_front'   => false,
-			'hierarchical' => true,
-		),
-	);
-
-	register_taxonomy( 'news_type', array( 'ntr_news' ), $args );
-}
-add_action( 'init', 'ntr_register_taxonomy_news_type', 0 );
-
-/**
- * 2e. Auto-seed Default Terms for news_type
- */
-function ntr_seed_news_type_terms() {
-	if ( ! taxonomy_exists( 'news_type' ) ) {
-		return;
-	}
-
-	$default_terms = array(
-		'press-coverage' => 'Press Coverage',
-		'events-drives'  => 'Events & Drives',
-		'milestones'     => 'Milestones',
-	);
-
-	foreach ( $default_terms as $slug => $name ) {
-		if ( ! term_exists( $slug, 'news_type' ) && ! term_exists( $name, 'news_type' ) ) {
-			wp_insert_term(
-				$name,
-				'news_type',
-				array(
-					'slug' => $slug,
-				)
-			);
-		}
-	}
-}
-add_action( 'init', 'ntr_seed_news_type_terms', 20 );
 
 /**
  * 3. Register SCF Options Page: NTR Theme Settings (under Appearance)
@@ -313,6 +53,26 @@ function ntr_register_scf_field_groups() {
 				'type'         => 'text',
 				'instructions' => __( 'Name of the rescued animal (e.g., Bruno, Sheru, Bella)', 'astra' ),
 				'required'     => 1,
+			),
+			array(
+				'key'          => 'field_animal_age',
+				'label'        => __( 'Age', 'astra' ),
+				'name'         => 'animal_age',
+				'type'         => 'text',
+				'instructions' => __( 'Approximate age (e.g., 2 years, 6 months)', 'astra' ),
+				'required'     => 0,
+			),
+			array(
+				'key'          => 'field_animal_gender',
+				'label'        => __( 'Gender', 'astra' ),
+				'name'         => 'animal_gender',
+				'type'         => 'select',
+				'choices'      => array(
+					'Male'   => __( 'Male', 'astra' ),
+					'Female' => __( 'Female', 'astra' ),
+				),
+				'allow_null'   => 1,
+				'required'     => 0,
 			),
 			array(
 				'key'          => 'field_rescue_location',
@@ -375,9 +135,37 @@ function ntr_register_scf_field_groups() {
 		'location'              => array(
 			array(
 				array(
-					'param'    => 'post_type',
+					'param'    => 'post_taxonomy',
 					'operator' => '==',
-					'value'    => 'shelter_story',
+					'value'    => 'category:shelter-stories',
+				),
+			),
+			array(
+				array(
+					'param'    => 'post_taxonomy',
+					'operator' => '==',
+					'value'    => 'category:waiting-for-a-family',
+				),
+			),
+			array(
+				array(
+					'param'    => 'post_taxonomy',
+					'operator' => '==',
+					'value'    => 'category:adopted',
+				),
+			),
+			array(
+				array(
+					'param'    => 'post_taxonomy',
+					'operator' => '==',
+					'value'    => 'category:under-treatment',
+				),
+			),
+			array(
+				array(
+					'param'    => 'post_taxonomy',
+					'operator' => '==',
+					'value'    => 'category:sanctuary-residents',
 				),
 			),
 		),
@@ -698,9 +486,30 @@ function ntr_register_scf_field_groups() {
 		'location'              => array(
 			array(
 				array(
-					'param'    => 'post_type',
+					'param'    => 'post_taxonomy',
 					'operator' => '==',
-					'value'    => 'ntr_news',
+					'value'    => 'category:news-events',
+				),
+			),
+			array(
+				array(
+					'param'    => 'post_taxonomy',
+					'operator' => '==',
+					'value'    => 'category:press-coverage',
+				),
+			),
+			array(
+				array(
+					'param'    => 'post_taxonomy',
+					'operator' => '==',
+					'value'    => 'category:events-drives',
+				),
+			),
+			array(
+				array(
+					'param'    => 'post_taxonomy',
+					'operator' => '==',
+					'value'    => 'category:milestones',
 				),
 			),
 		),

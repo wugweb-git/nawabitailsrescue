@@ -161,6 +161,55 @@ function ntr_shortcode_current_year() {
 }
 add_shortcode( 'current_year', 'ntr_shortcode_current_year' );
 
+/**
+ * Automatic single post template fallback by Category hierarchy.
+ * Posts in `news-events` (or its child categories) use template-post-news.php.
+ * Posts in `shelter-stories` (or its child categories) use template-post-story.php.
+ */
+function ntr_category_single_template_fallback( $single_template ) {
+	if ( ! is_singular( 'post' ) ) {
+		return $single_template;
+	}
+
+	$post_id          = get_queried_object_id();
+	$explicit_tpl     = get_page_template_slug( $post_id );
+	if ( ! empty( $explicit_tpl ) && file_exists( get_stylesheet_directory() . '/' . $explicit_tpl ) ) {
+		return get_stylesheet_directory() . '/' . $explicit_tpl;
+	}
+
+	$in_tree = function( $parent_slug ) use ( $post_id ) {
+		$parent = get_category_by_slug( $parent_slug );
+		if ( ! $parent ) {
+			return false;
+		}
+		if ( has_category( $parent->term_id, $post_id ) ) {
+			return true;
+		}
+		$children = get_term_children( $parent->term_id, 'category' );
+		if ( ! empty( $children ) && ! is_wp_error( $children ) && has_category( $children, $post_id ) ) {
+			return true;
+		}
+		return false;
+	};
+
+	if ( $in_tree( 'news-events' ) ) {
+		$tpl = get_stylesheet_directory() . '/template-post-news.php';
+		if ( file_exists( $tpl ) ) {
+			return $tpl;
+		}
+	}
+
+	if ( $in_tree( 'shelter-stories' ) ) {
+		$tpl = get_stylesheet_directory() . '/template-post-story.php';
+		if ( file_exists( $tpl ) ) {
+			return $tpl;
+		}
+	}
+
+	return $single_template;
+}
+add_filter( 'single_template', 'ntr_category_single_template_fallback', 20 );
+
 // Enable shortcode processing inside WordPress widget blocks and text widgets.
 add_filter( 'widget_text', 'do_shortcode' );
 add_filter( 'widget_block_content', 'do_shortcode' );

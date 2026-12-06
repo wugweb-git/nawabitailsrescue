@@ -1,6 +1,9 @@
 <?php
 /**
- * Single Template for Custom Post Type: ntr_news (/news-item/.../)
+ * Template Name: News & Event
+ * Template Post Type: post
+ *
+ * Single post template for News & Events (`news-events` category and children).
  *
  * @package Astra_Child
  */
@@ -13,9 +16,20 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
-	$post_id      = get_the_ID();
-	$terms        = get_the_terms( $post_id, 'news_type' );
-	$term_name    = ( ! empty( $terms ) && ! is_wp_error( $terms ) ) ? $terms[0]->name : __( 'News & Events', 'astra-child' );
+	$post_id    = get_the_ID();
+	$categories = get_the_category( $post_id );
+	$badge_term = __( 'News & Events', 'astra-child' );
+	if ( ! empty( $categories ) ) {
+		foreach ( $categories as $cat ) {
+			if ( 0 !== (int) $cat->parent ) {
+				$badge_term = $cat->name;
+				break;
+			}
+		}
+		if ( __( 'News & Events', 'astra-child' ) === $badge_term ) {
+			$badge_term = $categories[0]->name;
+		}
+	}
 
 	$get_meta = function( $key ) use ( $post_id ) {
 		if ( function_exists( 'get_field' ) ) {
@@ -43,7 +57,7 @@ while ( have_posts() ) :
 
 				<header class="ntr-single-news-header">
 					<div class="ntr-single-news-meta">
-						<span class="ntr-press-badge"><?php echo esc_html( $term_name ); ?></span>
+						<span class="ntr-press-badge"><?php echo esc_html( $badge_term ); ?></span>
 						<?php if ( ! empty( $source_name ) ) : ?>
 							<span class="ntr-single-news-source"><?php echo esc_html( $source_name ); ?></span>
 						<?php endif; ?>
