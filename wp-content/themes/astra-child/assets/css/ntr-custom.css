@@ -132,9 +132,9 @@
 
 .ntr-impact-number {
 	font-size: 2.25rem;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1.15;
-	color: var(--ast-global-color-0, #2563eb);
+	color: #b45309;
 	margin-bottom: 8px;
 	letter-spacing: -0.02em;
 }
@@ -653,10 +653,10 @@
 }
 
 .ntr-callout-box {
-	background: #f8fafc;
-	border: 1px solid #e2e8f0;
-	border-left: 4px solid var(--ast-global-color-0, #0056b3);
-	border-radius: 6px;
+	background: #fdfbf7;
+	border: 1px solid var(--ast-global-color-6, #F0E6C5);
+	border-left: 4px solid var(--ast-global-color-1, #D09A40);
+	border-radius: 8px;
 	padding: 16px 20px;
 	margin: 20px 0;
 }
@@ -682,11 +682,12 @@
 }
 
 .ntr-page-hero h1 {
-	font-size: clamp(2.2rem, 4vw, 3.2rem);
-	font-weight: 800;
-	color: #0f172a;
+	font-family: 'Rubik', sans-serif;
+	font-size: clamp(2rem, 4vw, 3rem);
+	font-weight: 600;
+	color: var(--ast-global-color-2, #0f172a);
 	margin: 0 0 12px 0;
-	line-height: 1.15;
+	line-height: 1.2;
 }
 
 .ntr-page-hero .ntr-hero-subtitle {
@@ -776,8 +777,9 @@
 }
 
 .ntr-section-title {
-	font-size: clamp(1.6rem, 2.8vw, 2.2rem);
-	font-weight: 800;
+	font-family: 'Rubik', sans-serif;
+	font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+	font-weight: 600;
 	color: #0f172a;
 	margin: 0 0 8px 0;
 }
@@ -1847,9 +1849,65 @@
 /* Single Blog Post H1 Hierarchy */
 .single-post .entry-header h1.entry-title {
 	font-size: clamp(1.85rem, 3.5vw, 2.5rem) !important;
-	font-weight: 800 !important;
+	font-weight: 600 !important;
 	line-height: 1.25 !important;
-	color: #0f172a;
+	color: var(--ast-global-color-2, #0f172a);
+}
+
+/* Compact Inline Header Logo + Site Title ("Nawabi Tails Rescue") */
+.site-branding.ast-site-identity {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: 10px !important;
+}
+
+.site-branding .site-logo-img {
+	padding: 0 !important;
+	margin: 0 !important;
+	flex-shrink: 0;
+}
+
+.site-branding .custom-logo-link img {
+	max-height: 44px !important;
+	width: auto !important;
+}
+
+.site-branding .ast-site-title-wrap {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.site-branding .site-title {
+	margin: 0 !important;
+	line-height: 1.2 !important;
+	white-space: nowrap;
+}
+
+.ast-primary-header-bar {
+	min-height: 62px !important;
+	padding-top: 6px !important;
+	padding-bottom: 6px !important;
+}
+
+/* Unify NTR Primary Buttons & Section Headings with Astra Brand */
+.ntr-btn:not(.ntr-btn-whatsapp):not(.ntr-btn-donate):not(.ntr-btn-maps):not(.ntr-btn-emergency):not(.ntr-btn-instagram):not(.ntr-btn-outline):not(.ntr-btn-paypal) {
+	background-color: var(--ast-global-color-0, #fadd70);
+	color: var(--ast-global-color-2, #0f172a) !important;
+	border-color: var(--ast-global-color-1, #D09A40);
+	border-radius: 999px;
+}
+
+.ntr-btn:not(.ntr-btn-whatsapp):not(.ntr-btn-donate):not(.ntr-btn-maps):not(.ntr-btn-emergency):not(.ntr-btn-instagram):not(.ntr-btn-outline):not(.ntr-btn-paypal):hover {
+	background-color: var(--ast-global-color-1, #D09A40);
+	color: #ffffff !important;
+}
+
+.ntr-page-hero ~ h2,
+.entry-content > h2 {
+	font-family: 'Rubik', sans-serif;
+	font-weight: 600;
+	color: var(--ast-global-color-2, #0f172a);
 }
 
 
