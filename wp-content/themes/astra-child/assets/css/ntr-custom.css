@@ -1758,6 +1758,98 @@
 	background: #fef3c7;
 	border: 1px solid #d97706;
 	font-weight: 700;
+	min-height: 44px;
+	min-width: 44px;
+	padding: 10px 14px;
+}
+
+/* Header Submenu Dropdown Contrast (What We Do -> Our Shelter, Free OPD) */
+.ast-desktop .main-header-menu .sub-menu {
+	background-color: #ffffff !important;
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+.ast-desktop .main-header-menu .sub-menu .menu-link {
+	color: #0f172a !important;
+	font-weight: 600;
+	padding: 12px 18px !important;
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+}
+
+.ast-desktop .main-header-menu .sub-menu .menu-link:hover,
+.ast-desktop .main-header-menu .sub-menu .current-menu-item > .menu-link {
+	color: #b45309 !important;
+	background-color: #fef3c7 !important;
+}
+
+/* Accessible Button Contrast & 44px Mobile Tap Targets */
+.ntr-btn {
+	min-height: 44px;
+	color: #0f172a;
+}
+
+.ntr-btn-whatsapp {
+	background-color: #15803d !important;
+	color: #ffffff !important;
+}
+
+.ntr-btn-whatsapp:hover,
+.ntr-btn-whatsapp:focus {
+	background-color: #166534 !important;
+	color: #ffffff !important;
+}
+
+.ntr-btn-donate {
+	background-color: #b45309 !important;
+	color: #ffffff !important;
+}
+
+.ntr-btn-donate:hover {
+	background-color: #92400e !important;
+	color: #ffffff !important;
+}
+
+.ntr-btn-maps {
+	background-color: #0369a1 !important;
+	color: #ffffff !important;
+}
+
+.ntr-btn-maps:hover {
+	background-color: #075985 !important;
+	color: #ffffff !important;
+}
+
+.ntr-btn-emergency {
+	background-color: #b91c1c !important;
+	color: #ffffff !important;
+}
+
+.ntr-btn-group,
+.uagb-buttons__wrap {
+	gap: 12px !important;
+}
+
+.uagb-buttons-repeater {
+	min-height: 44px !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+}
+
+.ntr-footer-social-link {
+	width: 44px !important;
+	height: 44px !important;
+}
+
+/* Single Blog Post H1 Hierarchy */
+.single-post .entry-header h1.entry-title {
+	font-size: clamp(1.85rem, 3.5vw, 2.5rem) !important;
+	font-weight: 800 !important;
+	line-height: 1.25 !important;
+	color: #0f172a;
 }
 
 
